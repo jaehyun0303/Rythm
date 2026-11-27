@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>RYTHM AD</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+html,body{background:#000;overflow:hidden}
+#stage{transform:none !important}
+#cam{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:50% 50%}
+.big{font-family:'Orbitron','Noto Sans KR',sans-serif;font-weight:900;white-space:nowrap}
+.ko{font-family:'Noto Sans KR','Chakra Petch',sans-serif;font-weight:900;white-space:nowrap}
+.tx{position:absolute;opacity:0;will-change:transform,opacity}
+.sec{position:absolute;left:0;top:0;width:1280px;height:720px;display:none}
+#flash{position:absolute;left:0;top:0;width:1280px;height:720px;background:#fff;opacity:0;pointer-events:none;z-index:48}
+#dim{position:absolute;left:0;top:0;width:1280px;height:720px;background:#07060d;opacity:.3}
+.key{position:absolute;width:120px;height:120px;border-radius:14px;border:2px solid rgba(0,240,255,.5);background:rgba(10,8,24,.85);display:flex;align-items:center;justify-content:center;font-family:'Orbitron',sans-serif;font-weight:900;font-size:50px;color:var(--cy);box-shadow:0 8px 0 rgba(0,240,255,.25)}
+.key.on{border-color:var(--pk);background:rgba(255,42,109,.55);color:#fff;box-shadow:0 2px 0 rgba(255,42,109,.5),0 0 40px rgba(255,42,109,.7);transform:translateY(6px)}
+.rip{position:absolute;width:70px;height:70px;border-radius:50%;border:4px solid #fff;opacity:0}
+.bar{position:absolute;height:38px;left:340px;transform-origin:0 50%}
+.conf{position:absolute;width:12px;height:7px}
+</style>
+</head>
+<body>
+<div id="stage">
+<div id="cam">
+
+<!-- 배경 장면 레이어 (게임에서 쓰는 장면 그대로) -->
+<div id="bg" style="position:absolute;left:0;top:0;width:1280px;height:720px;isolation:isolate"></div>
+<div id="dim"></div>
+
+<!-- S0 / S7: 로고 -->
+<div id="sec0" class="sec">
+  <svg id="rings" width="1280" height="720" viewBox="0 0 1280 720" style="position:absolute;left:0;top:0">
+    <circle id="r1" cx="640" cy="330" r="270" fill="none" stroke="#ff2a6d" stroke-opacity=".6" stroke-width="2"/>
+    <circle id="r2" cx="640" cy="330" r="236" fill="none" stroke="#00f0ff" stroke-opacity=".55" stroke-width="1" stroke-dasharray="3 9"/>
+    <circle id="r3" cx="640" cy="330" r="330" fill="none" stroke="#00f0ff" stroke-opacity=".2" stroke-width="1"/>
+  </svg>
+  <div id="logo" class="big" style="position:absolute;left:0;top:240px;width:1280px;text-align:center;font-size:150px;line-height:150px;letter-spacing:.14em;padding-left:.14em"></div>
+  <div id="logoSub" class="mono" style="position:absolute;left:0;top:410px;width:1280px;text-align:center;font-size:20px;letter-spacing:.6em;color:var(--cy);padding-left:.6em;opacity:0">CYBERPUNK 4-KEY RHYTHM</div>
+</div>
+
+<!-- 하이웨이 (게임과 동일한 구조/스타일) -->
+<div id="hwWrap" style="position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:640px 600px;opacity:0">
+  <div id="comboBack" style="position:absolute;left:430px;top:110px;width:420px;text-align:center;opacity:0">
+    <div id="comboNum" class="big" style="font-size:110px;line-height:110px;color:rgba(233,247,255,.92);text-shadow:4px 0 rgba(255,42,109,.75),-4px 0 rgba(0,240,255,.75),0 0 26px rgba(7,6,13,.75)">0</div>
+    <div class="mono" style="margin-top:8px;font-size:15px;letter-spacing:.6em;color:var(--cy);padding-left:.6em">COMBO</div>
+  </div>
+  <div style="position:absolute;left:0;top:0;width:1280px;height:720px;perspective:900px;perspective-origin:50% 25%;pointer-events:none">
+    <div id="hw" style="position:absolute;left:430px;top:-100px;width:420px;height:700px;transform-origin:50% 100%;transform:rotateX(40deg);-webkit-mask-image:linear-gradient(to top,#000 0,#000 50%,rgba(0,0,0,0) 100%);mask-image:linear-gradient(to top,#000 0,#000 50%,rgba(0,0,0,0) 100%);background:linear-gradient(to top,rgba(0,240,255,.16),rgba(0,240,255,0) 60%),rgba(8,6,22,.8)">
+      <div id="bls"></div>
+      <div style="position:absolute;left:105px;top:0;width:1px;height:700px;background:rgba(0,240,255,.3)"></div>
+      <div style="position:absolute;left:210px;top:0;width:1px;height:700px;background:rgba(0,240,255,.3)"></div>
+      <div style="position:absolute;left:315px;top:0;width:1px;height:700px;background:rgba(0,240,255,.3)"></div>
+      <div style="position:absolute;left:0;top:0;width:3px;height:700px;background:#00f0ff;box-shadow:0 0 10px #00f0ff"></div>
+      <div style="position:absolute;left:417px;top:0;width:3px;height:700px;background:#00f0ff;box-shadow:0 0 10px #00f0ff"></div>
+      <div id="notes" style="position:absolute;left:0;top:0;width:420px;height:700px"></div>
+      <div id="bursts"></div>
+      <div style="position:absolute;left:0;top:670px;width:420px;height:30px;background:linear-gradient(to top,rgba(0,240,255,.55),rgba(0,240,255,0))"></div>
+      <div style="position:absolute;left:0;top:690px;width:420px;height:3px;background:#e9fbff;box-shadow:0 0 12px #00f0ff,0 0 24px #00f0ff"></div>
+    </div>
+  </div>
+  <div id="pads" style="position:absolute;left:430px;top:608px;width:420px;height:58px"></div>
+  <div id="judge" style="position:absolute;left:430px;top:446px;width:420px;text-align:center;pointer-events:none">
+    <div id="jt" class="orb" style="display:inline-block;font-weight:900;font-size:44px;line-height:48px;letter-spacing:.1em;color:#fff;opacity:0;text-shadow:3px 0 rgba(255,42,109,.9),-3px 0 rgba(0,240,255,.9),0 0 22px rgba(0,240,255,.6)">PERFECT</div>
+  </div>
+</div>
+
+<!-- 텍스트 / 섹션 오버레이 -->
+<div id="txts"></div>
+
+<!-- S2 montage tag -->
+<div id="tag" class="mono" style="position:absolute;left:60px;top:640px;font-size:16px;letter-spacing:.4em;color:var(--cy);opacity:0"></div>
+
+<!-- S4 difficulty -->
+<div id="sec4" class="sec"></div>
+
+<!-- S5 platforms -->
+<div id="sec5" class="sec">
+  <div id="pc" style="position:absolute;left:0;top:0;width:640px;height:720px">
+    <div class="mono" style="position:absolute;left:70px;top:214px;font-size:18px;letter-spacing:.5em;color:var(--cy)">PC · KEYBOARD</div>
+    <div id="keys"></div>
+    <div class="key" id="kspace" style="left:70px;top:520px;width:510px;height:62px;font-size:20px;letter-spacing:.5em;box-shadow:0 5px 0 rgba(0,240,255,.25)">SPACE · OVERDRIVE</div>
+  </div>
+  <div id="ph" style="position:absolute;left:640px;top:0;width:640px;height:720px">
+    <div class="mono" style="position:absolute;left:60px;top:214px;font-size:18px;letter-spacing:.5em;color:var(--pk)">MOBILE · TOUCH</div>
+    <div style="position:absolute;left:60px;top:262px;width:520px;height:300px;border-radius:44px;border:5px solid #e9f7ff;background:rgba(7,6,13,.9);box-shadow:0 0 60px rgba(255,42,109,.35)"></div>
+    <div style="position:absolute;left:68px;top:394px;width:8px;height:36px;border-radius:4px;background:#e9f7ff"></div>
+    <div id="lanes"></div>
+    <div id="rips"></div>
+  </div>
+</div>
+
+<!-- S6 climax -->
+<div id="sec6" class="sec">
+  <div id="score" style="position:absolute;right:50px;top:30px;text-align:right">
+    <div class="mono lbl" style="letter-spacing:.3em">SCORE</div>
+    <div id="scoreNum" class="big" style="font-size:62px;line-height:70px;text-shadow:3px 0 rgba(255,42,109,.7),-3px 0 rgba(0,240,255,.7)">0</div>
+  </div>
+  <div id="rank" class="hex big" style="position:absolute;left:520px;top:190px;width:240px;height:264px;background:#00f0ff;font-size:120px;color:#07060d;opacity:0">SS</div>
+  <div id="rec" class="tx" style="left:0;top:480px;width:1280px;text-align:center"><span class="chip pk" style="font-size:20px;letter-spacing:.3em;padding:6px 18px;line-height:24px">NEW RECORD</span></div>
+  <div id="confs"></div>
+</div>
+
+<!-- S7 end card extras -->
+<div id="sec7" class="sec">
+  <div id="pills" style="position:absolute;left:0;top:528px;width:1280px;text-align:center;opacity:0"></div>
+  <div id="cta" class="big" style="position:absolute;left:500px;top:590px;width:280px;height:64px;border:2px solid var(--cy);background:var(--cy);color:#07060d;font-size:22px;letter-spacing:.3em;display:flex;align-items:center;justify-content:center;opacity:0;box-shadow:0 0 40px rgba(0,240,255,.7)">▶ PLAY NOW</div>
+</div>
+
+<div id="flash"></div>
+</div>
+<div id="fx"></div>
+</div>
+
+<script type="module">
+import { buildThemes } from '../js/themes.js';
+
+// ============================ 공용 유틸 ============================
+const BPM = 120, B = 60 / BPM, LINE = 690, PXS = 600, LEAD = (LINE + 40) / PXS;
+const clamp01 = (x) => Math.max(0, Math.min(1, x));
+const seg = (t, a, b) => clamp01((t - a) / (b - a));
+const lerp = (a, b, p) => a + (b - a) * p;
+const E = {
+  outCubic: (p) => 1 - Math.pow(1 - p, 3),
+  inCubic: (p) => p * p * p,
+  outExpo: (p) => (p >= 1 ? 1 : 1 - Math.pow(2, -10 * p)),
+  inOut: (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2),
+  outBack: (p) => { const c = 1.70158; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); },
+};
+const rnd = (a, b = 0) => { const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); };
+const $ = (s) => document.querySelector(s);
+const fmt = (n) => Math.round(n).toLocaleString('en-US');
+
+// ============================ 장면(배경) ============================
+const SCENE_BY_SEC = {
+  s1: 'cyber', tap: 'cyber', flick: 'sunset', slide: 'dreams-night', bomb: 'dng-flame', all: 'cyber',
+  s4: 'spc-void', s5: 'imm-armor', s6: 'dreams-ascend', s7: 'cyber',
+};
+const MONTAGE = [['blueming-bloom', 'BLOOM'], ['rits-zenith', 'SKY'], ['wts-showtime', 'SHOWTIME'], ['sno-aurora', 'AURORA'], ['mk-royal', 'KINGDOM'], ['dng-flame', 'FLAME'], ['stay-moon', 'MOON'], ['sup-burst', 'SONIC']];
+const ids = [...new Set([...Object.values(SCENE_BY_SEC), ...MONTAGE.map((m) => m[0])])];
+buildThemes($('#bg'), ids);
+const layers = {};
+document.querySelectorAll('#bg .th').forEach((e) => { layers[e.id.slice(3)] = e; e.classList.add('inst'); });
+let curScene = null;
+function showScene(id) {
+  if (curScene === id) return;
+  for (const k in layers) { const on = k === id; layers[k].classList.toggle('show', on); layers[k].style.opacity = on ? 1 : 0; }
+  curScene = id;
+}
+function hideScenes() { if (curScene === null) return; for (const k in layers) { layers[k].classList.remove('show'); layers[k].style.opacity = 0; } curScene = null; }
+
+// ============================ 노트 타임라인 ============================
+const NOTES = [];           // {kind:'tap'|'ln'|'flick'|'slide'|'bomb', lane, t, len, dir, lane2, t2}
+const tap = (t, lane) => NOTES.push({ kind: 'tap', lane, t });
+const ln = (t, lane, len) => NOTES.push({ kind: 'ln', lane, t, len });
+const flick = (t, lane, dir) => NOTES.push({ kind: 'flick', lane, t, dir });
+const slide = (t, lane, lane2, t2) => NOTES.push({ kind: 'slide', lane, t, lane2, t2 });
+const bomb = (t, lane) => NOTES.push({ kind: 'bomb', lane, t });
+const PAT = [0, 3, 1, 2, 0, 2, 1, 3, 3, 0, 2, 1, 3, 1, 2, 0];
+function run(t0, t1, step, off = 0) { let i = off; for (let t = t0; t < t1 - 1e-6; t += step, i++) tap(+t.toFixed(4), PAT[i % PAT.length]); }
+// S1: 2.5~6.0 (8분음표) / S2: 6.0~10.0
+run(2.5, 6.0, 0.25, 0);
+tap(4.0, 1); tap(5.0, 2);                       // 박 머리 더블
+for (let t = 6.0; t < 10.0; t += 0.25) { const i = Math.round((t - 6) / 0.25); if (i % 8 === 2) ln(+t.toFixed(3), PAT[i % 16], 0.5); else if (i % 8 !== 3 && i % 8 !== 4) tap(+t.toFixed(3), PAT[(i + 3) % 16]); }
+// S3: 노트 5종 소개
+tap(10.4, 0); tap(10.6, 3); tap(10.2, 2);                  // TAP
+ln(11.0, 1, 0.5); tap(11.0, 3);                            // HOLD
+flick(12.0, 1, 1); flick(12.3, 2, -1); tap(12.0, 3);       // FLICK
+slide(12.9, 0, 2, 13.5); tap(12.9, 3); tap(13.2, 3);        // SLIDE
+bomb(14.4, 1); bomb(14.7, 2); tap(14.4, 3); tap(14.7, 0); tap(14.55, 0); tap(14.55, 3);   // BOMB (피하기)
+tap(15.3, 0); flick(15.5, 2, -1); tap(15.5, 0); slide(15.6, 3, 1, 16.0 - 0.001); bomb(15.8, 0); tap(15.8, 2);
+// S6: 24~27 (16분음표) + 특수 노트
+run(24.0, 27.0, 0.125, 5);
+flick(24.5, 1, 1); flick(25.5, 2, -1); slide(26.0, 0, 2, 26.5); bomb(25.0, 1); ln(26.5, 3, 0.5);
+NOTES.sort((a, b) => a.t - b.t);
+// 폭탄이 있는 시각엔 같은 레인 일반 노트 제거
+for (let i = NOTES.length - 1; i >= 0; i--) { const n = NOTES[i]; if (n.kind === 'tap' && NOTES.some((m) => m.kind === 'bomb' && m.lane === n.lane && Math.abs(m.t - n.t) < 0.2)) NOTES.splice(i, 1); }
+// 같은 시각/레인 중복 제거
+const seen = new Set();
+for (let i = NOTES.length - 1; i >= 0; i--) { const n = NOTES[i], k = n.lane + ':' + n.t.toFixed(3); if (n.kind !== 'bomb' && seen.has(k)) NOTES.splice(i, 1); else seen.add(k); }
+const hitKinds = new Set(['tap', 'ln', 'flick', 'slide']);
+window.__hitTimes = () => NOTES.filter((n) => hitKinds.has(n.kind)).map((n) => ({ t: n.t, kind: n.kind, lane: n.lane })).concat(NOTES.filter((n) => n.kind === 'slide').map((n) => ({ t: n.t2, kind: 'slideEnd', lane: n.lane2 })));
+
+// ============================ 하이웨이 DOM ============================
+const notesEl = $('#notes'), burstsEl = $('#bursts'), padsEl = $('#pads');
+const LANE_W = 105, CLS = ['c', 'p', 'p', 'c'];
+const padEls = [], burstEls = [];
+['D', 'F', 'J', 'K'].forEach((k, l) => {
+  const p = document.createElement('div'); p.className = 'pad'; p.style.left = l * LANE_W + 4 + 'px'; p.textContent = k; padsEl.appendChild(p); padEls.push(p);
+  const u = document.createElement('div'); u.className = 'burst'; u.style.left = l * LANE_W + 4 + 48.5 - 80 + 'px'; burstsEl.appendChild(u); burstEls.push(u);
+});
+const blEls = [];
+for (let i = 0; i < 7; i++) { const d = document.createElement('div'); d.style.cssText = 'position:absolute;left:0;top:0;width:420px;height:2px;background:rgba(0,240,255,.2)'; $('#bls').appendChild(d); blEls.push(d); }
+for (const n of NOTES) {
+  const el = document.createElement('div');
+  const left = n.lane * LANE_W + 4;
+  if (n.kind === 'ln') {
+    const lenPx = n.len * PXS; el.className = 'ln ' + CLS[n.lane]; el.innerHTML = '<div class="body"></div><div class="head"></div>';
+    el.firstChild.style.height = lenPx + 10 + 'px'; el.lastChild.style.top = lenPx + 'px'; el.style.left = left + 'px'; n.lenPx = lenPx;
+  } else if (n.kind === 'flick') { el.className = 'note flick ' + (n.dir < 0 ? 'l' : 'r'); el.textContent = n.dir < 0 ? '‹‹‹' : '›››'; el.style.left = left + 'px'; }
+  else if (n.kind === 'bomb') { el.className = 'bomb'; el.style.left = n.lane * LANE_W + 16 + 'px'; el.innerHTML = '<svg width="72" height="44" viewBox="0 0 72 44"><polygon points="18,2 54,2 70,14 70,30 54,42 18,42 2,30 2,14" fill="#1a0f08" stroke="#ff7a1a" stroke-width="3"/><path d="M26 14L46 30M46 14L26 30" stroke="#ff7a1a" stroke-width="5" stroke-linecap="round"/></svg>'; }
+  else if (n.kind === 'slide') {
+    const span = (n.t2 - n.t) * PXS, xA = n.lane * LANE_W + 4, xB = n.lane2 * LANE_W + 4, L = Math.min(xA, xB), W = Math.abs(xB - xA) + 97, hx = xA - L, ex = xB - L, H = span + 20;
+    el.className = 'slide'; el.style.left = L + 'px'; el.style.width = W + 'px'; el.style.height = H + 'px'; n.span = span;
+    el.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><polygon points="${hx + 14},${span + 10} ${hx + 83},${span + 10} ${ex + 83},10 ${ex + 14},10" fill="rgba(77,255,154,.26)" stroke="#4dff9a" stroke-width="2"/><line x1="${hx + 48.5}" y1="${span + 10}" x2="${ex + 48.5}" y2="10" stroke="#bfffd8" stroke-width="2" stroke-dasharray="8 8" stroke-opacity=".8"/></svg><div class="sh" style="left:${hx}px;top:${span}px"></div><div class="se" style="left:${ex}px;top:0">${n.lane2 > n.lane ? '››' : '‹‹'}</div>`;
+  } else { el.className = 'note ' + CLS[n.lane]; el.style.left = left + 'px'; }
+  el.style.display = 'none'; notesEl.appendChild(el); n.el = el;
+}
+const hitAt = (n) => n.t;
+function hwRender(t) {
+  // 비트 라인
+  const b0 = Math.floor(t / B);
+  blEls.forEach((d, i) => { const tb = (b0 + i) * B, y = LINE - (tb - t) * PXS; d.style.transform = `translateY(${y}px)`; d.style.background = (b0 + i) % 4 === 0 ? 'rgba(0,240,255,.4)' : 'rgba(0,240,255,.16)'; });
+  const padOn = [0, 0, 0, 0], burst = [0, 0, 0, 0];
+  let combo = 0, lastHit = -9, lastKind = 'tap';
+  for (const n of NOTES) {
+    const el = n.el, k = n.kind;
+    const tEnd = k === 'slide' ? n.t2 : n.t;
+    if (k !== 'bomb' && t >= tEnd) { combo++; if (tEnd > lastHit) { lastHit = tEnd; lastKind = k; } }
+    if (t >= n.t - 0.07 && t <= n.t + 0.09 && k !== 'bomb') padOn[n.lane] = 1;
+    if (k === 'slide' && t >= n.t2 - 0.07 && t <= n.t2 + 0.09) padOn[n.lane2] = 1;
+    if (k !== 'bomb' && t >= tEnd && t < tEnd + 0.3) { const ln2 = k === 'slide' ? n.lane2 : n.lane; burst[ln2] = Math.max(burst[ln2], 1 - (t - tEnd) / 0.3); }
+    let y, visible = true;
+    if (k === 'ln') { const hold = t >= n.t && t < n.t + n.len; if (t >= n.t + n.len) { visible = false; } else { const lenPx = hold ? Math.max(0, (n.t + n.len - t) * PXS) : n.lenPx; y = (hold ? LINE - 10 : LINE - (n.t - t) * PXS - 10) - lenPx; if (hold) { el.firstChild.style.height = lenPx + 10 + 'px'; el.lastChild.style.top = lenPx + 'px'; } el.classList.toggle('hold', hold); } }
+    else if (k === 'slide') { if (t >= n.t2) visible = false; else { y = LINE - (n.t2 - t) * PXS - 10; el.classList.toggle('hit', t >= n.t); } }
+    else if (k === 'bomb') { y = LINE - (n.t - t) * PXS - 22; if (t > n.t + 0.6) visible = false; }
+    else { if (t >= n.t) visible = false; y = LINE - (n.t - t) * PXS - 10; }
+    if (visible && (n.t - t > LEAD || y > 720)) visible = false;
+    if (k === 'slide' && t < n.t2 && n.t2 - t > LEAD) visible = false;
+    el.style.display = visible ? '' : 'none';
+    if (visible) el.style.transform = `translate3d(0,${y}px,0)`;
+  }
+  padEls.forEach((p, l) => p.classList.toggle('on', !!padOn[l]));
+  burstEls.forEach((u, l) => { const a = burst[l]; u.style.opacity = a ? a : 0; u.style.transform = `scale(${0.6 + (1 - a) * 1.1})`; });
+  // 판정 텍스트 + 콤보
+  const jt = $('#jt'), dt = t - lastHit;
+  if (lastHit > 0 && dt >= 0 && dt < 0.55) {
+    jt.style.opacity = 1 - E.inCubic(clamp01(dt / 0.55)); const s = lerp(1.35, 1, E.outCubic(clamp01(dt / 0.22)));
+    jt.style.transform = `skewX(-10deg) scale(${s})`; jt.textContent = lastKind === 'flick' ? 'FLICK!' : lastKind === 'slide' ? 'SLIDE!' : 'PERFECT';
+  } else jt.style.opacity = 0;
+  return combo;
+}
+
+// ============================ 텍스트 ============================
+const txRoot = $('#txts');
+const TX = [];
+function addTx(o) {
+  const el = document.createElement('div'); el.className = 'tx ' + (o.cls || 'big'); el.innerHTML = o.html;
+  el.style.cssText += `;left:${o.x}px;top:${o.y}px;font-size:${o.size || 40}px;line-height:${(o.size || 40) * 1.12}px;color:${o.color || '#e9f7ff'};letter-spacing:${o.ls || 0};${o.w ? 'width:' + o.w + 'px;' : ''}${o.align ? 'text-align:' + o.align + ';' : ''}${o.shadow === false ? '' : 'text-shadow:3px 0 rgba(255,42,109,.8),-3px 0 rgba(0,240,255,.8),0 0 26px rgba(7,6,13,.7);'}${o.extra || ''}`;
+  txRoot.appendChild(el); TX.push({ el, ...o });
+}
+function txRender(t) {
+  for (const o of TX) {
+    const pin = E.outCubic(seg(t, o.a, o.a + (o.d || 0.4))), pout = E.inCubic(seg(t, o.b, o.b + 0.22));
+    let op = pin * (1 - pout), dx = 0, dy = 0, sc = 1;
+    const dir = o.dir || 'l';
+    if (dir === 'l') dx = -90 * (1 - pin); else if (dir === 'r') dx = 90 * (1 - pin); else if (dir === 'u') dy = 50 * (1 - pin); else if (dir === 'd') dy = -50 * (1 - pin); else if (dir === 'z') sc = lerp(2.2, 1, E.outCubic(seg(t, o.a, o.a + 0.3)));
+    if (t - o.a >= 0 && t - o.a < 0.14) op *= 0.4 + 0.6 * rnd(Math.floor(t * 30), o.a * 9);   // 등장 글리치
+    dx += pout * -40;
+    o.el.style.opacity = op; o.el.style.transform = `translate(${dx}px,${dy}px) scale(${sc})`;
+  }
+}
+// S1
+addTx({ html: 'CYBERPUNK 4-KEY RHYTHM', cls: 'mono', x: 60, y: 200, size: 16, ls: '.4em', color: '#00f0ff', a: 2.3, b: 5.7, shadow: false });
+addTx({ html: '네 개의 키,', cls: 'ko', x: 60, y: 238, size: 56, a: 2.5, b: 5.7 });
+addTx({ html: '하나의 박자.', cls: 'ko', x: 60, y: 304, size: 56, a: 3.0, b: 5.7, color: '#00f0ff' });
+addTx({ html: '<span style="color:#00f0ff">D</span> <span style="color:#ff2a6d">F</span> <span style="color:#ff2a6d">J</span> <span style="color:#00f0ff">K</span>', x: 60, y: 430, size: 78, ls: '.18em', a: 3.6, b: 5.7, dir: 'z' });
+// S2
+addTx({ html: '곡마다 다른 세계', cls: 'ko', x: 60, y: 150, size: 54, a: 6.1, b: 9.7 });
+addTx({ html: '<span id="cnt">0</span><span style="color:#ff2a6d">+</span>', x: 60, y: 240, size: 150, a: 6.2, b: 9.7, dir: 'z' });
+addTx({ html: 'TRACKS · 곡마다 전용 배경', cls: 'mono', x: 66, y: 410, size: 18, ls: '.3em', color: '#00f0ff', a: 6.6, b: 9.7, shadow: false });
+// S3 (노트 종류)
+const TYPES = [
+  ['TAP', '한 번 터치', '#00f0ff', 10.0, 10.8], ['HOLD', '끝까지 유지', '#ff2a6d', 10.8, 11.6], ['FLICK', '방향으로 쓸어내기', '#ffe14f', 11.6, 12.8],
+  ['SLIDE', '리본을 따라 드래그', '#4dff9a', 12.8, 14.0], ['BOMB', '건드리지 말고 피하기', '#ff7a1a', 14.0, 15.2],
+];
+TYPES.forEach(([n, ko, c, a, b], i) => {
+  addTx({ html: `NOTE ${i + 1} / 5`, cls: 'mono', x: 62, y: 190, size: 16, ls: '.4em', color: c, a: a + 0.05, b: b - 0.05, shadow: false });
+  addTx({ html: n, x: 56, y: 218, size: n.length > 4 ? 96 : 118, color: c, a, b: b - 0.05, dir: 'l', d: 0.3 });
+  addTx({ html: ko, cls: 'ko', x: 62, y: 352, size: 34, a: a + 0.12, b: b - 0.05, d: 0.3 });
+});
+addTx({ html: '5가지 노트', cls: 'ko', x: 60, y: 224, size: 66, a: 15.2, b: 15.9, dir: 'z' });
+addTx({ html: 'TAP · HOLD · FLICK · SLIDE · BOMB', cls: 'mono', x: 64, y: 316, size: 15, ls: '.18em', color: '#00f0ff', a: 15.3, b: 15.9, shadow: false });
+// S4
+addTx({ html: '5단계 난이도', cls: 'ko', x: 100, y: 70, size: 54, a: 16.1, b: 19.7 });
+addTx({ html: 'NOTES / SEC', cls: 'mono', x: 880, y: 196, size: 16, ls: '.4em', color: '#9aa0c8', a: 16.4, b: 19.7, shadow: false });
+addTx({ html: '<span id="nps">1.3</span>', x: 880, y: 220, size: 120, a: 16.4, b: 19.7, dir: 'r', color: '#ff2a6d' });
+addTx({ html: '극악 곡 · 초당 20노트', cls: 'ko', x: 884, y: 372, size: 24, a: 18.3, b: 19.7, color: '#ff9a3a', shadow: false });
+// S5
+addTx({ html: 'PC도, 모바일도', cls: 'ko', x: 0, y: 52, size: 58, w: 1280, align: 'center', a: 20.1, b: 23.7, dir: 'd' });
+addTx({ html: '링크 하나로 바로 플레이', cls: 'ko', x: 0, y: 128, size: 24, w: 1280, align: 'center', a: 20.5, b: 23.7, color: '#00f0ff', shadow: false, dir: 'd' });
+// S7 (엔드카드)
+addTx({ html: '내가 고른 곡으로, 내 방식대로.', cls: 'ko', x: 0, y: 440, size: 42, w: 1280, align: 'center', a: 29.2, b: 99, dir: 'u' });
+
+// 정적 섹션 구성
+const keyEls = [];
+['D', 'F', 'J', 'K'].forEach((k, i) => { const d = document.createElement('div'); d.className = 'key'; d.style.left = 70 + i * 130 + 'px'; d.style.top = 308 + (i === 1 || i === 2 ? -10 : 0) + 'px'; d.textContent = k; $('#keys').appendChild(d); keyEls.push(d); });
+const laneEls = [], ripEls = [];
+for (let i = 0; i < 4; i++) { const d = document.createElement('div'); d.style.cssText = `position:absolute;left:${100 + i * 120}px;top:276px;width:2px;height:272px;background:rgba(0,240,255,.3)`; $('#lanes').appendChild(d); const r = document.createElement('div'); r.className = 'rip'; r.style.left = 100 + i * 120 + 25 - 35 + 'px'; r.style.top = '470px'; $('#rips').appendChild(r); ripEls.push(r); }
+const DIFF = [['EASY', 4, '#00f0ff'], ['NORMAL', 8, '#7aff9a'], ['HARD', 14, '#ffe14f'], ['NIGHTMARE', 19, '#ff7a1a'], ['OVERLOAD', 23, '#ff2a6d']];
+const barEls = [];
+DIFF.forEach(([n, lv, c], i) => {
+  const y = 186 + i * 86;
+  const lab = document.createElement('div'); lab.className = 'big'; lab.style.cssText = `position:absolute;left:100px;top:${y}px;font-size:26px;line-height:38px;color:${c};letter-spacing:.08em;opacity:0`; lab.textContent = n;
+  const bar = document.createElement('div'); bar.className = 'bar'; bar.style.cssText += `;top:${y}px;width:${lv * 22}px;background:linear-gradient(to right,${c}55,${c});box-shadow:0 0 24px ${c}aa;transform:scaleX(0)`;
+  const num = document.createElement('div'); num.className = 'big'; num.style.cssText = `position:absolute;left:${340 + lv * 22 + 18}px;top:${y}px;font-size:30px;line-height:38px;color:#fff;opacity:0`; num.textContent = lv;
+  $('#sec4').append(lab, bar, num); barEls.push({ lab, bar, num, lv });
+});
+const phN = [];
+for (let i = 0; i < 6; i++) { const d = document.createElement('div'); d.style.cssText = 'position:absolute;width:64px;height:14px;border-radius:3px;opacity:0'; $('#lanes').appendChild(d); phN.push(d); }
+const confEls = [];
+for (let i = 0; i < 90; i++) { const d = document.createElement('div'); d.className = 'conf'; d.style.background = ['#ffd27a', '#ff2a6d', '#00f0ff', '#ffffff', '#a89dff'][i % 5]; $('#confs').appendChild(d); confEls.push(d); }
+const logoEl = $('#logo'); 'RYTHM'.split('').forEach((ch) => { const s = document.createElement('span'); s.textContent = ch; s.style.display = 'inline-block'; logoEl.appendChild(s); });
+$('#pills').innerHTML = ['30+ TRACKS', '5 NOTE TYPES', 'PC & MOBILE'].map((x) => `<span class="mono" style="display:inline-block;margin:0 10px;border:1px solid rgba(0,240,255,.6);color:#00f0ff;padding:6px 16px;font-size:16px;letter-spacing:.3em">${x}</span>`).join('');
+
+// ============================ 렌더 ============================
+const setSec = (id, on) => { $(id).style.display = on ? 'block' : 'none'; };
+const beatPulse = (t, k = 6) => Math.exp(-k * ((t / B) % 1) * 1);
+let hits = 0;
+window.__seek = (t) => {
+  const bt = (t / B) % 1;                       // 박 안의 위치(0~1)
+  const bar = Math.floor(t / (4 * B));
+  // ---- 장면 선택 ----
+  let scene = null, dim = 0.3;
+  if (t < 2.0) scene = null;
+  else if (t < 6.0) scene = SCENE_BY_SEC.s1;
+  else if (t < 10.0) { const i = Math.min(7, Math.floor((t - 6.0) / B / 1)); scene = MONTAGE[i][0]; dim = 0.18; }
+  else if (t < 11.6) scene = SCENE_BY_SEC.tap;
+  else if (t < 12.8) scene = SCENE_BY_SEC.flick;
+  else if (t < 14.0) scene = SCENE_BY_SEC.slide;
+  else if (t < 15.2) scene = SCENE_BY_SEC.bomb;
+  else if (t < 16.0) scene = SCENE_BY_SEC.all;
+  else if (t < 20.0) scene = SCENE_BY_SEC.s4;
+  else if (t < 24.0) scene = SCENE_BY_SEC.s5;
+  else if (t < 28.0) { scene = SCENE_BY_SEC.s6; dim = 0.15; }
+  else scene = SCENE_BY_SEC.s7;
+  if (t >= 28.0) dim = 0.55;
+  if (scene) showScene(scene); else hideScenes();
+  $('#dim').style.opacity = scene ? dim : 1;
+  if (t < 2.0) $('#dim').style.background = '#07060d'; else $('#dim').style.background = '#07060d';
+
+  // ---- 섹션 표시 ----
+  setSec('#sec0', t < 2.0 || (t >= 28.0));
+  setSec('#sec4', t >= 16.0 && t < 20.0); setSec('#sec5', t >= 20.0 && t < 24.0); setSec('#sec6', t >= 24.0 && t < 28.0); setSec('#sec7', t >= 28.0);
+
+  // ---- 하이웨이 위치/등장 ----
+  const hw = $('#hwWrap'); let hop = 0, hx = 0, hs = 1, hrx = 40;
+  if (t >= 2.0 && t < 6.0) { const p = E.outCubic(seg(t, 2.0, 2.9)); hop = p; hrx = lerp(75, 40, p); hs = lerp(0.8, 1, p); }
+  else if (t >= 6.0 && t < 16.0) { hop = 1; const p = E.inOut(seg(t, 6.0, 6.5)); hx = lerp(0, 240, p); hs = lerp(1, 0.86, p); }
+  else if (t >= 16.0 && t < 24.0) hop = 0;
+  else if (t >= 24.0 && t < 28.0) { hop = 1; hs = 1.05 + 0.03 * beatPulse(t, 8); }
+  if (t >= 15.7 && t < 16.0) hop = 1 - seg(t, 15.7, 16.0);
+  if (t >= 23.8 && t < 24.0) hop = 0; if (t >= 24.0 && t < 24.3) hop = seg(t, 24.0, 24.3);
+  hw.style.opacity = hop; hw.style.transform = `translateX(${hx}px) scale(${hs})`;
+  $('#hw').style.transform = `rotateX(${hrx}deg)`;
+  const combo = hwRender(t);
+  const showCombo = (t >= 3.2 && t < 5.9) || (t >= 24.0 && t < 28.0);
+  $('#comboBack').style.opacity = showCombo ? 1 : 0;
+  let comboShown = combo;
+  if (t >= 24.0) comboShown = Math.floor(E.outCubic(seg(t, 24.0, 27.0)) * 612);
+  $('#comboNum').textContent = comboShown;
+  $('#comboBack').style.transform = `scale(${1 + 0.07 * beatPulse(t, 9)})`;
+
+  // ---- S0 / S7 로고 ----
+  if (t < 2.0) {
+    const letters = logoEl.children;
+    for (let i = 0; i < 5; i++) { const t0 = 0.25 + i * 0.32, dt = t - t0, s = letters[i]; if (dt < 0) { s.style.opacity = 0; continue; } const gl = dt < 0.22 ? (rnd(Math.floor(t * 40), i) - 0.5) * 36 : 0; s.style.opacity = dt < 0.22 ? 0.4 + 0.6 * rnd(Math.floor(t * 40), i + 3) : 1; s.style.transform = `translate(${gl}px,${dt < 0.22 ? (rnd(i, Math.floor(t * 40)) - 0.5) * 14 : 0}px) scale(${lerp(1.6, 1, E.outCubic(clamp01(dt / 0.25)))})`; s.style.textShadow = '5px 0 rgba(255,42,109,.85),-5px 0 rgba(0,240,255,.85),0 0 40px rgba(0,240,255,.4)'; s.style.color = '#fff'; }
+    $('#logoSub').style.opacity = E.outCubic(seg(t, 1.3, 1.8));
+    const rp = E.outExpo(seg(t, 0.1, 1.4)); $('#r1').setAttribute('r', 90 + 180 * rp); $('#r2').setAttribute('r', 60 + 176 * rp); $('#r3').setAttribute('r', 40 + 290 * rp);
+    $('#sec0').style.opacity = t > 1.85 ? 1 - seg(t, 1.85, 2.0) : 1;
+  } else if (t >= 28.0) {
+    const letters = logoEl.children, d0 = 28.1;
+    for (let i = 0; i < 5; i++) { const dt = t - (d0 + i * 0.07), s = letters[i]; s.style.opacity = dt < 0 ? 0 : (dt < 0.2 ? 0.5 + 0.5 * rnd(Math.floor(t * 40), i) : 1); const sc = dt < 0 ? 2 : lerp(2, 1, E.outBack(clamp01(dt / 0.35))); s.style.transform = `translate(${dt > 0 && dt < 0.2 ? (rnd(Math.floor(t * 40), i + 9) - 0.5) * 24 : 0}px,0) scale(${sc})`; s.style.textShadow = '5px 0 rgba(255,42,109,.85),-5px 0 rgba(0,240,255,.85),0 0 40px rgba(0,240,255,.5)'; s.style.color = '#fff'; }
+    $('#logoSub').style.opacity = E.outCubic(seg(t, 28.9, 29.3)); $('#logoSub').textContent = 'CYBERPUNK 4-KEY RHYTHM';
+    const rp = E.outExpo(seg(t, 28.0, 29.0)); $('#r1').setAttribute('r', 120 + 150 * rp + 6 * Math.sin(t * 3)); $('#r2').setAttribute('r', 90 + 146 * rp); $('#r3').setAttribute('r', 60 + 270 * rp);
+    $('#sec0').style.opacity = 1;
+    $('#pills').style.opacity = E.outCubic(seg(t, 29.7, 30.1));
+    const pulse = 1 + 0.05 * Math.sin((t - 30.2) * 6.28 * 2);
+    $('#cta').style.opacity = E.outCubic(seg(t, 30.2, 30.5)); $('#cta').style.transform = `scale(${pulse})`;
+  }
+  // 로고 위치 (엔드카드는 조금 위)
+  logoEl.style.top = t >= 28.0 ? '210px' : '240px'; $('#logoSub').style.top = t >= 28.0 ? '380px' : '410px';
+
+  // ---- S2 카운터/태그 ----
+  if (t >= 6.0 && t < 10.0) { const cn = $('#cnt'); if (cn) cn.textContent = Math.round(E.outCubic(seg(t, 6.3, 7.6)) * 31); const idx = Math.min(7, Math.floor((t - 6.0) / B)); $('#tag').textContent = '▸ ' + MONTAGE[idx][1]; $('#tag').style.opacity = 1; } else $('#tag').style.opacity = 0;
+
+  // ---- S4 난이도 ----
+  if (t >= 16.0 && t < 20.0) {
+    barEls.forEach((o, i) => { const a = 16.3 + i * 0.42, p = E.outExpo(seg(t, a, a + 0.55)); o.bar.style.transform = `scaleX(${p})`; o.lab.style.opacity = E.outCubic(seg(t, a - 0.1, a + 0.2)); o.num.style.opacity = E.outCubic(seg(t, a + 0.3, a + 0.5)); });
+    const nps = lerp(1.3, 20.2, E.inOut(seg(t, 16.4, 19.0)));
+    $('#nps').textContent = nps.toFixed(1);
+    $('#nps').parentElement.style.color = nps > 12 ? '#ff2a6d' : nps > 6 ? '#ff9a3a' : '#e9f7ff';
+  }
+  // ---- S5 플랫폼 ----
+  if (t >= 20.0 && t < 24.0) {
+    const pin = E.outCubic(seg(t, 20.0, 20.6)), pout = E.inCubic(seg(t, 23.6, 24.0));
+    $('#pc').style.transform = `translateX(${-300 * (1 - pin) - 200 * pout}px)`; $('#ph').style.transform = `translateX(${300 * (1 - pin) + 200 * pout}px)`;
+    $('#sec5').style.opacity = 1 - pout * 0.0;
+    const step = Math.floor((t - 20.4) / 0.25), within = ((t - 20.4) / 0.25) % 1;
+    keyEls.forEach((k, i) => k.classList.toggle('on', t > 20.4 && PAT[((step % 16) + 16) % 16] === i && within < 0.55));
+    $('#kspace').classList.toggle('on', t > 22.4 && Math.floor((t - 22.4) / 0.5) % 2 === 0 && ((t - 22.4) / 0.5) % 1 < 0.5);
+    phN.forEach((d, j) => { const k = Math.floor((t - 20.4) / 0.25) + j, tk = 20.4 + k * 0.25, lane = PAT[((k % 16) + 16) % 16], dtk = tk - t; const on = t > 20.0 && dtk >= 0 && dtk < 0.9; d.style.opacity = on ? 1 : 0; if (on) { d.style.left = 100 + lane * 120 - 32 + 'px'; d.style.top = lerp(468, 280, clamp01(dtk / 0.9)) + 'px'; d.style.background = lane === 0 || lane === 3 ? 'linear-gradient(#d4fdff,#00f0ff)' : 'linear-gradient(#ffd0df,#ff2a6d)'; d.style.boxShadow = lane === 0 || lane === 3 ? '0 0 14px #00f0ff' : '0 0 14px #ff2a6d'; } });
+    ripEls.forEach((r, i) => { const on = t > 20.4 && PAT[((step % 16) + 16) % 16] === i; const p = on ? within : 1; r.style.opacity = on ? 1 - p : 0; r.style.transform = `scale(${0.5 + p * 1.2})`; r.style.background = on ? `rgba(255,42,109,${0.45 * (1 - p)})` : 'none'; });
+  }
+  // ---- S6 클라이맥스 ----
+  if (t >= 24.0 && t < 28.0) {
+    $('#scoreNum').textContent = fmt(E.outCubic(seg(t, 24.0, 27.0)) * 1402880);
+    const rp = seg(t, 27.0, 27.35), rk = $('#rank');
+    rk.style.opacity = rp > 0 ? 1 : 0; rk.style.transform = `scale(${lerp(3.2, 1, E.outBack(rp))}) rotate(${(1 - rp) * -8}deg)`;
+    rk.style.textShadow = '6px 0 rgba(255,42,109,.8),-6px 0 rgba(255,255,255,.8)';
+    $('#rec').style.opacity = E.outCubic(seg(t, 27.3, 27.6)); $('#rec').style.transform = `translateY(${(1 - E.outCubic(seg(t, 27.3, 27.6))) * 30}px)`;
+    confEls.forEach((c, i) => { const t0 = 27.0, dt = t - t0; if (dt < 0) { c.style.opacity = 0; return; } const a = rnd(i, 1) * Math.PI * 2, v = 200 + rnd(i, 2) * 520; const x = 640 + Math.cos(a) * v * dt * 0.9, y = 300 + Math.sin(a) * v * dt * 0.7 + 520 * dt * dt; c.style.opacity = dt < 0.9 ? 1 : Math.max(0, 1 - (dt - 0.9) / 0.1); c.style.transform = `translate(${x}px,${y}px) rotate(${dt * 540 * (rnd(i, 3) - 0.5)}deg)`; });
+  }
+
+  // ---- 텍스트 + 박자 효과 ----
+  txRender(t);
+  // 카메라 흔들림: 킥에 맞춰 (S4, S6 강하게)
+  const kick = Math.exp(-12 * bt);
+  let amp = 0;
+  if (t >= 16.0 && t < 20.0) amp = 6 + 4 * seg(t, 16, 20); else if (t >= 24.0 && t < 28.0) amp = 7; else if (t >= 2.0 && t < 16.0) amp = 2.5; else if (t >= 27.0 && t < 27.5) amp = 16;
+  const sx = (rnd(Math.floor(t * 60), 1) - 0.5) * amp * kick, sy = (rnd(Math.floor(t * 60), 2) - 0.5) * amp * kick;
+  const zoom = t < 28.0 ? 1 + 0.012 * kick * (amp > 0 ? 1 : 0) : 1 + 0.003 * Math.sin(t * 2);
+  $('#cam').style.transform = `translate(${sx}px,${sy}px) scale(${zoom})`;
+  // 플래시: 마디 머리(강) + 박 머리(약) + 구간 전환
+  let fl = 0;
+  const onBeat = t >= 2.0 && t < 28.0;
+  if (onBeat) fl = Math.max(fl, (bt < 0.5 ? 1 : 0) * (((t / B) | 0) % 4 === 0 ? 0.22 : 0.05) * Math.exp(-14 * bt));
+  for (const tt of [2.0, 6.0, 10.0, 16.0, 20.0, 24.0, 27.0, 28.0]) { const d = t - tt; if (d >= 0 && d < 0.3) fl = Math.max(fl, 0.8 * Math.exp(-14 * d)); }
+  if (t >= 6.0 && t < 10.0) fl = Math.max(fl, 0.28 * Math.exp(-16 * (((t - 6.0) / B) % 1)));
+  if (t >= 18.3 && t < 18.6) fl = Math.max(fl, 0.35 * Math.exp(-20 * (t - 18.3)));
+  // 마지막 페이드아웃
+  const fade = t > 31.5 ? seg(t, 31.5, 32.0) : 0;
+  $('#flash').style.opacity = fl; $('#cam').style.opacity = 1 - fade;
+  // CSS 애니메이션(배경 장면)도 시간 t 로 고정
+  document.body.offsetHeight;
+  for (const a of document.getAnimations()) { try { a.pause(); a.currentTime = t * 1000; } catch (e) { /* ignore */ } }
+};
+await document.fonts.ready;
+window.__ready = true;
+window.__seek(0);
+</script>
+</body>
+</html>
